@@ -4,13 +4,13 @@ A thin rod of length $\pi$ has initial temperature $u_0(x)=x$. For $t>0$, both e
 
 We want to solve the heat equation with homogeneous Dirichlet boundary conditions
 
-$$
+```math
 \begin{cases}
-u_t=4u_{xx}, & 0<x<\pi,\quad t>0,\\
-u(0,t)=u(\pi,t)=0, & t>0,\\
-u(x,0)=x, & 0<x<\pi.
+u_t=4u_{xx}, & 0 \lt x \lt \pi,\quad t \gt 0,\\
+u(0,t)=u(\pi,t)=0, & t \gt 0,\\
+u(x,0)=x, & 0 \lt x \lt \pi.
 \end{cases}
-$$
+```
 
 There is a small puzzle at the right end. Every sine function we use will vanish at $x=\pi$, yet the initial temperature approaches $\pi$ there. We will return to this point after finding the solution.
 
@@ -20,21 +20,21 @@ We first look for a nonzero solution of the form $u(x,t)=X(x)T(t)$ that satisfie
 
 Substituting $u_t=XT'$ and $u_{xx}=X''T$ into the equation gives
 
-$$
+```math
 X(x)T'(t)=4X''(x)T(t).
-$$
+```
 
 Where $X(x)T(t)\ne 0$, we can divide by $4X(x)T(t)$ to obtain
 
-$$
+```math
 \frac{X''(x)}{X(x)}=\frac{T'(t)}{4T(t)}.
-$$
+```
 
 The left side depends only on $x$, and the right side depends only on $t$. Since we can vary $x$ and $t$ independently, both sides must equal a constant. We call it $-\lambda$. This gives
 
-$$
+```math
 X''+\lambda X=0,\qquad T'+4\lambda T=0.
-$$
+```
 
 Since $T$ is not identically zero, the boundary conditions give $X(0)=X(\pi)=0$. We solve for $X$ first because these two conditions determine which values of $\lambda$ are possible.
 
@@ -42,58 +42,58 @@ Since $T$ is not identically zero, the boundary conditions give $X(0)=X(\pi)=0$.
 
 We seek nonzero solutions of
 
-$$
+```math
 \begin{cases}
 X''+\lambda X=0,\\
 X(0)=X(\pi)=0.
 \end{cases}
-$$
+```
 
 **Case 1.** If $\lambda=0$, then $X(x)=A+Bx$. The conditions $A=0$ and $A+B\pi=0$ give $A=B=0$.
 
 **Case 2.** If $\lambda<0$, write $\lambda=-\mu^2$ with $\mu>0$. Then
 
-$$
+```math
 X(x)=Ae^{\mu x}+Be^{-\mu x}.
-$$
+```
 
 The first boundary condition gives $B=-A$. The second gives
 
-$$
+```math
 A\left(e^{\mu\pi}-e^{-\mu\pi}\right)=0.
-$$
+```
 
 The expression in parentheses is positive, so again $A=B=0$.
 
 **Case 3.** If $\lambda>0$, then
 
-$$
+```math
 X(x)=A\cos(\sqrt{\lambda}\,x)+B\sin(\sqrt{\lambda}\,x).
-$$
+```
 
 The first boundary condition gives $A=0$. The second gives $B\sin(\sqrt{\lambda}\,\pi)=0$. For a nonzero solution, we need $B\ne 0$, so $\sqrt{\lambda}\,\pi=n\pi$ for some positive integer $n$.
 
 Thus the eigenvalues and a corresponding choice of eigenfunctions are
 
-$$
+```math
 \boxed{\lambda_n=n^2,\qquad X_n(x)=\sin(nx),\qquad n=1,2,\ldots}
-$$
+```
 
 ## 3. Solve the time equation
 
 For each $n$, the time equation becomes
 
-$$
+```math
 T_n'+4n^2T_n=0.
-$$
+```
 
 Its general solution is $T_n(t)=b_ne^{-4n^2t}$. Each product $b_ne^{-4n^2t}\sin(nx)$ satisfies the heat equation and both boundary conditions.
 
 By linearity, any finite sum of these products also works. To represent the initial temperature, we look for an infinite series
 
-$$
+```math
 u(x,t)=\sum_{n=1}^{\infty}b_ne^{-4n^2t}\sin(nx).
-$$
+```
 
 We will check convergence in Section 5.
 
@@ -101,23 +101,23 @@ We will check convergence in Section 5.
 
 At $t=0$, we need the Fourier sine series of $f(x)=x$ on $(0,\pi)$. The sine functions form a complete orthogonal system in $L^2(0,\pi)$, and
 
-$$
+```math
 \int_0^\pi \sin(nx)\sin(mx)\,dx
 =\begin{cases}
 0,& n\ne m,\\
 \pi/2,& n=m.
 \end{cases}
-$$
+```
 
 Taking the inner product with $\sin(mx)$ removes every term except the one with $n=m$. We obtain
 
-$$
+```math
 \int_0^\pi x\sin(mx)\,dx=\frac{\pi}{2}b_m.
-$$
+```
 
 Using integration by parts, we find
 
-$$
+```math
 \begin{aligned}
 b_n
 &=\frac{2}{\pi}\int_0^\pi x\sin(nx)\,dx\\
@@ -127,20 +127,20 @@ b_n
 &=-\frac{2\cos(n\pi)}{n}
 =\frac{2(-1)^{n+1}}{n}.
 \end{aligned}
-$$
+```
 
 Substituting these coefficients into the series gives the solution
 
-$$
+```math
 \boxed{u(x,t)=2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}e^{-4n^2t}\sin(nx).}
-$$
+```
 
 The first few terms are
 
-$$
+```math
 u(x,t)=2e^{-4t}\sin x-e^{-16t}\sin(2x)
 +\frac{2}{3}e^{-36t}\sin(3x)-\frac{1}{2}e^{-64t}\sin(4x)+\cdots.
-$$
+```
 
 Higher frequencies decay faster. After a long time, the first term gives a good approximation to the temperature.
 
@@ -150,10 +150,10 @@ Higher frequencies decay faster. After a long time, the first term gives a good 
 
 **At interior points.** The odd periodic extension of $f(x)=x$ is continuous at every $x$ in $(0,\pi)$. By the Fourier convergence theorem,
 
-$$
+```math
 2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin(nx)=x,
-\qquad 0<x<\pi.
-$$
+\qquad 0 \lt x \lt \pi.
+```
 
 For each fixed interior point, the partial sums of $(-1)^{n+1}\sin(nx)$ are bounded by the geometric sum formula. Since $e^{-4n^2t}/n$ decreases in $n$ and is at most $1/n$, Dirichlet's test gives convergence uniform in $t\ge 0$ at that point. Hence $u(x,t)\to x$ as $t\to 0^+$.
 
@@ -161,15 +161,15 @@ For each fixed interior point, the partial sums of $(-1)^{n+1}\sin(nx)$ are boun
 
 **In the mean-square sense.** Parseval's identity gives
 
-$$
+```math
 \left\|u(\cdot,t)-u_0\right\|_{L^2(0,\pi)}^2
 =2\pi\sum_{n=1}^{\infty}\frac{(1-e^{-4n^2t})^2}{n^2}.
-$$
+```
 
 For each fixed $n$, the fraction tends to zero as $t\to 0^+$ and is bounded by $1/n^2$. Since the series of these bounds converges, the dominated convergence theorem gives
 
-$$
+```math
 \boxed{\lim_{t\to 0^+}\left\|u(\cdot,t)-u_0\right\|_{L^2(0,\pi)}=0.}
-$$
+```
 
 Thus the solution recovers the initial temperature at every interior point and in $L^2(0,\pi)$, even though convergence is not uniform over the whole interval.
