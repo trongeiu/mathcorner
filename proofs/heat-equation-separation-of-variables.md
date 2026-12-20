@@ -71,7 +71,7 @@ The expression in parentheses is positive, so again $A=B=0$.
 X(x)=A\cos(\sqrt{\lambda}\,x)+B\sin(\sqrt{\lambda}\,x).
 ```
 
-The first boundary condition gives $A=0$. The second gives $B\sin(\sqrt{\lambda}\,\pi)=0$. For a nonzero solution, we need $B\ne 0$, so $\sqrt{\lambda}\,\pi=n\pi$ for some positive integer $n$.
+The first boundary condition gives $A=0$. The second gives $B\sin(\sqrt{\lambda} \pi)=0$. For a nonzero solution, we need $B\ne 0$, so $\sqrt{\lambda} \pi=n\pi$ for some positive integer $n$.
 
 Thus the eigenvalues and a corresponding choice of eigenfunctions are
 
