@@ -173,3 +173,64 @@ For each fixed $n$, the fraction tends to zero as $t\to 0^+$ and is bounded by $
 ```
 
 Thus the solution recovers the initial temperature at every interior point and in $L^2(0,\pi)$, even though convergence is not uniform over the whole interval.
+
+## 6. Comparison with the Faedo–Galerkin method
+
+The same problem can be solved using the orthonormal eigenfunctions $w_j(x)=\sqrt{2/\pi}\sin(jx)$. Let $V_m=\operatorname{span}\{w_1,\ldots,w_m\}$ and seek
+
+```math
+u_m(x,t)=\sum_{j=1}^m c_{mj}(t)w_j(x).
+```
+
+The Galerkin equations and projected initial condition are
+
+```math
+(u_{mt},w_k)+4(u_{mx},w_k')=0,\qquad
+c_{mk}(0)=(u_0,w_k),\qquad 1\le k\le m.
+```
+
+Since $(w_j,w_k)=\delta_{jk}$ and $(w_j',w_k')=j^2\delta_{jk}$, we obtain
+
+```math
+c_{mk}'+4k^2c_{mk}=0,\qquad
+c_{mk}(t)=\sqrt{2\pi}\frac{(-1)^{k+1}}{k}e^{-4k^2t}.
+```
+
+Hence
+
+```math
+u_m(x,t)=2\sum_{j=1}^m\frac{(-1)^{j+1}}{j}e^{-4j^2t}\sin(jx).
+```
+
+Testing the Galerkin system with $u_m$ yields the uniform energy estimate
+
+```math
+\|u_m(t)\|_{L^2}^2+8\int_0^t\|u_{mx}(s)\|_{L^2}^2\,ds
+=\|P_m u_0\|_{L^2}^2
+\le \frac{\pi^3}{3}.
+```
+
+Using the stability of the spectral projection $P_m$ in $H_0^1$, the weak equation also gives $\|u_{mt}\|_{H^{-1}}\le 4\|u_{mx}\|_{L^2}$, where the dual norm uses the gradient norm on $H_0^1$. These bounds allow a subsequence to converge weakly (or weak-star as appropriate) and, by Aubin–Lions, strongly in $L^2(0,T;L^2)$. Passing to the limit in the weak formulation gives a weak solution. Its initial value follows by integrating the Galerkin identity against a time test function vanishing at $T$ and passing to the limit, using $P_m u_0\to u_0$ in $L^2$ and the continuous $L^2$ representative supplied by the Lions–Magenes theorem.
+
+For this linear example, the explicit series even gives convergence of the entire sequence:
+
+```math
+\sup_{0\le t\le T}\|u(t)-u_m(t)\|_{L^2}^2
+\le 2\pi\sum_{j=m+1}^\infty\frac1{j^2}\longrightarrow 0.
+```
+
+Thus both methods produce the same solution. Uniqueness follows by applying the energy identity to the difference of two weak solutions with zero initial data.
+
+The distinction is important: separation of variables constructs the infinite series from separated modes, whereas Faedo–Galerkin first solves a finite-dimensional system and then uses uniform estimates to justify convergence. The latter strategy remains useful even when the finite-dimensional system cannot be solved explicitly.
+
+Here $u_0(x)=x$ belongs to $H^1(0,\pi)$ but not $H_0^1(0,\pi)$ because its right endpoint trace is nonzero. Indeed,
+
+```math
+\|(P_m u_0)'\|_{L^2}^2=2\pi m.
+```
+
+Consequently, the stronger initial gradient estimate is not uniform in $m$, even though the basic energy estimate remains valid. This illustrates why the regularity and boundary compatibility of the initial data matter in the Galerkin method.
+
+## Discussion
+
+[Join the discussion and leave a comment on GitHub](https://github.com/trongeiu/mathcorner/issues/2). Questions, corrections, and alternative proofs are welcome.
