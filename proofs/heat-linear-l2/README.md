@@ -246,7 +246,16 @@ Tương tự, các số hạng của chuỗi tương ứng với $u_x,u_{xx},u_t
 2e^{-4n^2\tau},\qquad 2ne^{-4n^2\tau},\qquad 8ne^{-4n^2\tau}.
 ```
 
-Các chuỗi số của những chặn này đều hội tụ vì hàm mũ giảm nhanh hơn mọi lũy thừa của $n$. Theo tiêu chuẩn Weierstrass, các chuỗi tương ứng hội tụ đều. Do đó có thể lấy đạo hàm từng số hạng khi $t>0$.
+Để kiểm tra cả bốn chuỗi cùng lúc, đặt $q=e^{-4\tau}\in(0,1)$. Vì $n^2\ge n$, cả bốn chặn đều không vượt quá $M_n=8nq^n$. Theo tiêu chuẩn D’Alembert,
+
+```math
+\lim_{n\to\infty}\frac{M_{n+1}}{M_n}
+=\lim_{n\to\infty}\frac{n+1}{n}q=q<1.
+```
+
+Vậy $\sum M_n$ hội tụ. Theo tiêu chuẩn Weierstrass, các chuỗi tương ứng hội tụ đều. Do đó có thể lấy đạo hàm từng số hạng khi $t>0$.
+
+Với đạo hàm cấp cao hơn, mỗi lần lấy đạo hàm theo $x$ chỉ thêm một thừa số $n$ vào chặn, còn mỗi lần lấy đạo hàm theo $t$ thêm $4n^2$. Chuỗi $\sum n^k q^n$ vẫn hội tụ với mọi số nguyên $k\ge0$ theo cùng tiêu chuẩn. Vì thế nghiệm trơn vô hạn khi $t>0$. Tại $\tau=0$, ta có $q=1$ nên lập luận này không còn áp dụng được.
 
 ### 7.2. Kiểm tra PDE
 
@@ -372,6 +381,53 @@ Suy ra $E'(t)+8E(t)\le0$. Bởi Gronwall và tính liên tục tại $t=0$ trong
 ![Suy giảm năng lượng](11-nang-luong.svg)
 
 *Hình 11. Năng lượng thật và cận trên suy giảm mũ.*
+
+### Từ đẳng thức năng lượng đến các ước lượng tiên nghiệm
+
+Vì sao ta bắt đầu tích phân tại $s>0$? Công thức ở trên cho thấy $\|u_x(s)\|_{L^2}^2$ tăng đến vô cùng khi $s\downarrow0$, mặc dù $u_0(x)=x$ có đạo hàm bằng $1$. Hội tụ trong $L^2$ không bảo đảm các đạo hàm cũng hội tụ trong $L^2$.
+
+Tích phân đẳng thức năng lượng trên $[s,t]$ rồi nhân với $2$, ta được
+
+```math
+\|u(t)\|_{L^2}^2+8\int_s^t\|u_x(r)\|_{L^2}^2\,dr
+=\|u(s)\|_{L^2}^2.
+```
+
+Khi $s\downarrow0$, tích phân bên trái tăng do hàm dưới dấu tích phân không âm. Áp dụng định lý hội tụ đơn điệu cho vế trái và kết quả mục 8 cho vế phải, ta thu được
+
+```math
+\boxed{\|u(t)\|_{L^2}^2+8\int_0^t\|u_x(r)\|_{L^2}^2\,dr
+=\|u_0\|_{L^2}^2=\frac{\pi^3}{3}.}
+```
+
+Vì cả hai số hạng đều không âm, với mọi $T>0$ ta có
+
+```math
+\sup_{0\le t\le T}\|u(t)\|_{L^2}^2\le\frac{\pi^3}{3},
+\qquad
+\int_0^T\|u_x(t)\|_{L^2}^2\,dt\le\frac{\pi^3}{24}.
+```
+
+Để thấy rõ vai trò của không gian đối ngẫu, ta cố định $t>0$ và xem $u_t(t)$ như một phiếm hàm tác động lên hàm thử $\varphi$. Theo Cauchy–Schwarz,
+
+```math
+\begin{aligned}
+\|u_t(t)\|_{H^{-1}}
+&=\sup_{\varphi\in H_0^1,\ \|\varphi_x\|_{L^2}=1}
+\left| -4\int_0^\pi u_x(x,t)\varphi_x(x)\,dx\right|\\
+&\le 4\|u_x(t)\|_{L^2}.
+\end{aligned}
+```
+
+Bình phương rồi tích phân theo thời gian cho ta
+
+```math
+\int_0^T\|u_t(t)\|_{H^{-1}}^2\,dt
+\le16\int_0^T\|u_x(t)\|_{L^2}^2\,dt
+\le\frac{2\pi^3}{3}.
+```
+
+Như vậy, dù gradient có thể rất lớn gần thời điểm ban đầu, tích phân bình phương chuẩn của nó theo thời gian vẫn hữu hạn.
 
 ## 10. Tính duy nhất
 
